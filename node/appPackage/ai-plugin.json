@@ -1,0 +1,370 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "expense-intelligence",
+    "description_for_human": "AI-powered expense management with policy compliance${{APP_NAME_SUFFIX}}",
+    "contact_email": "publisher-email@example.com",
+    "namespace": "expenseintelligence",
+    "functions": [
+        {
+            "name": "show-expense-dashboard",
+            "description": "Displays the expense dashboard with all expenses, KPI cards (total spend, pending count, flagged count), category breakdown, and status filters. Supports filtering by status, category, date range, and submitter name. When the user mentions a person's name, pass it as the submitter parameter."
+        },
+        {
+            "name": "show-receipt-detail",
+            "description": "Displays detailed information about a specific expense receipt including vendor, date, amount, line items, tax, tip, category, and compliance status. Use expense ID (e.g. 'EXP-001')."
+        },
+        {
+            "name": "show-policy-checker",
+            "description": "Runs a compliance check on a specific expense against organizational expense policies and displays pass/fail results for each applicable rule, with violation details and recommended actions."
+        },
+        {
+            "name": "show-approval-form",
+            "description": "Displays the expense approval form for a manager to review, approve, reject, or return an expense. Shows expense summary, policy compliance results, submitter notes, and action buttons."
+        },
+        {
+            "name": "parse-receipt",
+            "description": "Parses a receipt image/PDF and returns structured extraction (vendor, amount, date, line items, tax, tip). In production, this would call Azure Document Intelligence. Currently returns mock-parsed data."
+        },
+        {
+            "name": "submit-expense",
+            "description": "Creates a new expense record with parsed receipt data, auto-categorization, and policy check results."
+        },
+        {
+            "name": "update-expense-status",
+            "description": "Updates an expense's status (approved, rejected, flagged, pending) with optional approver notes."
+        },
+        {
+            "name": "get-expense-summary",
+            "description": "Returns a text summary of a specific expense with all key details for the model's context."
+        },
+        {
+            "name": "check-policy-compliance",
+            "description": "Runs an expense against the org's policy rules and returns text pass/fail results. For the visual version, use show-policy-checker instead."
+        },
+        {
+            "name": "list-pending-approvals",
+            "description": "Lists all expenses pending approval. Optionally filter by submitter name."
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "spec": {
+                "url": "http://localhost:3001/mcp",
+                "x-mcp_tool_description": {
+                    "tools": [
+                        {
+                            "name": "show-expense-dashboard",
+                            "title": "Show Expense Dashboard",
+                            "description": "Displays the expense dashboard with all expenses, KPI cards (total spend, pending count, flagged count), category breakdown, and status filters. Supports filtering by status, category, date range, and submitter name. When the user mentions a person's name, pass it as the submitter parameter.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "description": "Filter expenses by status (e.g. 'all', 'pending', 'approved', 'rejected', 'flagged')"
+                                    },
+                                    "category": {
+                                        "type": "string",
+                                        "description": "Filter by category (e.g. 'Meals', 'Travel', 'Transportation', 'Lodging', 'Supplies', 'Training', 'Gifts')"
+                                    },
+                                    "submitter": {
+                                        "type": "string",
+                                        "description": "Filter by submitter name. Supports partial, case-insensitive matching."
+                                    },
+                                    "dateRange": {
+                                        "type": "string",
+                                        "description": "Date range filter (e.g. 'last-7-days', 'last-30-days', 'this-month', 'last-month')"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "annotations": {
+                                "readOnlyHint": true
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            },
+                            "_meta": {
+                                "ui": {
+                                    "resourceUri": "ui://expense/dashboard.html"
+                                },
+                                "ui/resourceUri": "ui://expense/dashboard.html"
+                            }
+                        },
+                        {
+                            "name": "show-receipt-detail",
+                            "title": "Show Receipt Detail",
+                            "description": "Displays detailed information about a specific expense receipt including vendor, date, amount, line items, tax, tip, category, and compliance status. Use expense ID (e.g. 'EXP-001').",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "The expense ID to look up (e.g. 'EXP-001')"
+                                    }
+                                },
+                                "required": ["expenseId"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "annotations": {
+                                "readOnlyHint": true
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            },
+                            "_meta": {
+                                "ui": {
+                                    "resourceUri": "ui://expense/receipt-detail.html"
+                                },
+                                "ui/resourceUri": "ui://expense/receipt-detail.html"
+                            }
+                        },
+                        {
+                            "name": "show-policy-checker",
+                            "title": "Show Policy Checker",
+                            "description": "Runs a compliance check on a specific expense against organizational expense policies and displays pass/fail results for each applicable rule, with violation details and recommended actions.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "The expense ID to check compliance for (e.g. 'EXP-002')"
+                                    }
+                                },
+                                "required": ["expenseId"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "annotations": {
+                                "readOnlyHint": true
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            },
+                            "_meta": {
+                                "ui": {
+                                    "resourceUri": "ui://expense/policy-checker.html"
+                                },
+                                "ui/resourceUri": "ui://expense/policy-checker.html"
+                            }
+                        },
+                        {
+                            "name": "show-approval-form",
+                            "title": "Show Approval Form",
+                            "description": "Displays the expense approval form for a manager to review, approve, reject, or return an expense. Shows expense summary, policy compliance results, submitter notes, and action buttons.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "The expense ID to review for approval (e.g. 'EXP-003')"
+                                    }
+                                },
+                                "required": ["expenseId"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "annotations": {
+                                "readOnlyHint": true
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            },
+                            "_meta": {
+                                "ui": {
+                                    "resourceUri": "ui://expense/approval-form.html"
+                                },
+                                "ui/resourceUri": "ui://expense/approval-form.html"
+                            }
+                        },
+                        {
+                            "name": "parse-receipt",
+                            "description": "Parses a receipt image/PDF and returns structured extraction (vendor, amount, date, line items, tax, tip). In production, this would call Azure Document Intelligence. Currently returns mock-parsed data.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "receiptUrl": {
+                                        "type": "string",
+                                        "description": "URL or path to the receipt image/PDF"
+                                    },
+                                    "vendor": {
+                                        "type": "string",
+                                        "description": "Vendor name (if already known)"
+                                    }
+                                },
+                                "required": ["receiptUrl"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        },
+                        {
+                            "name": "submit-expense",
+                            "description": "Creates a new expense record with parsed receipt data, auto-categorization, and policy check results.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "vendor": {
+                                        "type": "string",
+                                        "description": "Vendor/merchant name"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Total amount"
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "description": "Expense date (ISO format, defaults to today)"
+                                    },
+                                    "category": {
+                                        "type": "string",
+                                        "description": "Expense category (auto-detected if omitted)"
+                                    },
+                                    "subcategory": {
+                                        "type": "string",
+                                        "description": "Expense subcategory"
+                                    },
+                                    "submitter": {
+                                        "type": "string",
+                                        "description": "Submitter name (defaults to 'Current User')"
+                                    },
+                                    "submitterEmail": {
+                                        "type": "string",
+                                        "description": "Submitter email"
+                                    },
+                                    "businessPurpose": {
+                                        "type": "string",
+                                        "description": "Business purpose / justification"
+                                    },
+                                    "attendees": {
+                                        "type": "array",
+                                        "items": { "type": "string" },
+                                        "description": "List of attendees (for entertainment/meals)"
+                                    },
+                                    "receiptUrl": {
+                                        "type": "string",
+                                        "description": "Receipt image/PDF URL"
+                                    }
+                                },
+                                "required": ["vendor", "amount"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        },
+                        {
+                            "name": "update-expense-status",
+                            "description": "Updates an expense's status (approved, rejected, flagged, pending) with optional approver notes.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "The expense ID (e.g. 'EXP-001')"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "description": "New status: 'approved', 'rejected', 'flagged', 'pending'"
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "description": "Optional note from the approver/reviewer"
+                                    },
+                                    "approver": {
+                                        "type": "string",
+                                        "description": "Name of the person taking the action"
+                                    }
+                                },
+                                "required": ["expenseId", "status"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        },
+                        {
+                            "name": "get-expense-summary",
+                            "description": "Returns a text summary of a specific expense with all key details for the model's context.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "Expense ID (e.g. 'EXP-001')"
+                                    }
+                                },
+                                "required": ["expenseId"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        },
+                        {
+                            "name": "check-policy-compliance",
+                            "description": "Runs an expense against the org's policy rules and returns text pass/fail results. For the visual version, use show-policy-checker instead.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "expenseId": {
+                                        "type": "string",
+                                        "description": "Expense ID to check (e.g. 'EXP-002')"
+                                    }
+                                },
+                                "required": ["expenseId"],
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        },
+                        {
+                            "name": "list-pending-approvals",
+                            "description": "Lists all expenses pending approval. Optionally filter by submitter name.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "submitter": {
+                                        "type": "string",
+                                        "description": "Filter by submitter name (partial match)"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "$schema": "http://json-schema.org/draft-07/schema#"
+                            },
+                            "execution": {
+                                "taskSupport": "forbidden"
+                            }
+                        }
+                    ]
+                }
+            },
+            "run_for_functions": [
+                "show-expense-dashboard",
+                "show-receipt-detail",
+                "show-policy-checker",
+                "show-approval-form",
+                "parse-receipt",
+                "submit-expense",
+                "update-expense-status",
+                "get-expense-summary",
+                "check-policy-compliance",
+                "list-pending-approvals"
+            ],
+            "auth": {
+                "type": "None"
+            }
+        }
+    ]
+}

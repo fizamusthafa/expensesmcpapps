@@ -1,0 +1,47 @@
+[
+  {
+    "id": "user-001",
+    "name": "Sarah Chen",
+    "email": "sarah.chen@contosofs.com",
+    "role": "analyst",
+    "department": "Investment Banking",
+    "manager": "Michael Torres",
+    "managerId": "user-003"
+  },
+  {
+    "id": "user-002",
+    "name": "James Park",
+    "email": "james.park@contosofs.com",
+    "role": "associate",
+    "department": "Technology",
+    "manager": "Michael Torres",
+    "managerId": "user-003"
+  },
+  {
+    "id": "user-003",
+    "name": "Michael Torres",
+    "email": "michael.torres@contosofs.com",
+    "role": "vp",
+    "department": "Operations",
+    "manager": "Diana Ross",
+    "managerId": "user-005"
+  },
+  {
+    "id": "user-004",
+    "name": "Priya Sharma",
+    "email": "priya.sharma@contosofs.com",
+    "role": "associate",
+    "department": "Cloud Engineering",
+    "manager": "Michael Torres",
+    "managerId": "user-003"
+  },
+  {
+    "id": "user-005",
+    "name": "Diana Ross",
+    "email": "diana.ross@contosofs.com",
+    "role": "director",
+    "department": "Finance",
+    "manager": "",
+    "managerId": ""
+  }
+]

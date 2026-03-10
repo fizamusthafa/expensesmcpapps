@@ -1,0 +1,90 @@
+[
+  {
+    "id": "RULE-001",
+    "code": "4.2.1",
+    "category": "Meals",
+    "name": "Single Meal Cap",
+    "description": "Individual meals may not exceed $250 without VP pre-approval",
+    "threshold": 250.00,
+    "action": "Requires VP approval",
+    "severity": "error",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-002",
+    "code": "4.1.1",
+    "category": "Meals",
+    "name": "Daily Meal Per Diem",
+    "description": "Daily meal expenses should not exceed $75 per diem (domestic) or $100 (international)",
+    "threshold": 75.00,
+    "action": "Flag for review",
+    "severity": "warning",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-003",
+    "code": "5.1.1",
+    "category": "Transportation",
+    "name": "Ground Transport Cap",
+    "description": "Single ground transportation expense should not exceed $100",
+    "threshold": 100.00,
+    "action": "Flag for review",
+    "severity": "warning",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-004",
+    "code": "6.1",
+    "category": "Entertainment",
+    "name": "Client Entertainment Disclosure",
+    "description": "All client entertainment expenses must include attendee names, titles, and business purpose",
+    "threshold": 0,
+    "action": "Return for completion",
+    "severity": "warning",
+    "requiredFields": ["attendees", "businessPurpose"]
+  },
+  {
+    "id": "RULE-005",
+    "code": "6.2",
+    "category": "Entertainment",
+    "name": "Entertainment Pre-Clearance",
+    "description": "Entertainment expenses over $500 require pre-clearance from Compliance (FINRA Rule 3220)",
+    "threshold": 500.00,
+    "action": "Route to Compliance",
+    "severity": "error",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-006",
+    "code": "6.3",
+    "category": "Gifts",
+    "name": "Gift Annual Limit",
+    "description": "Gifts to any single client may not exceed $100/year aggregate (FINRA Rule 3220)",
+    "threshold": 100.00,
+    "action": "Block and escalate to Compliance",
+    "severity": "error",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-007",
+    "code": "7.1",
+    "category": "Travel",
+    "name": "Airfare Class",
+    "description": "Economy class required for flights under 6 hours. Business class requires Director approval.",
+    "threshold": 0,
+    "action": "Flag for review",
+    "severity": "warning",
+    "requiredFields": []
+  },
+  {
+    "id": "RULE-008",
+    "code": "8.1",
+    "category": "All",
+    "name": "Receipt Required",
+    "description": "Original receipt required for all expenses over $25",
+    "threshold": 25.00,
+    "action": "Return for receipt",
+    "severity": "error",
+    "requiredFields": []
+  }
+]

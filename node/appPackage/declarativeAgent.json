@@ -1,0 +1,30 @@
+{
+    "version": "v1.6",
+    "name": "expense-intelligence${{APP_NAME_SUFFIX}}",
+    "description": "Expense & Receipt Intelligence agent for M365 Copilot. Manages expense submissions, receipt parsing, policy compliance checking, and approval workflows through interactive UI widgets.",
+    "instructions": "$[file('instruction.txt')]",
+    "conversation_starters": [
+        {
+            "title": "Show my expenses",
+            "text": "Show me the expense dashboard with all current expenses"
+        },
+        {
+            "title": "Check compliance",
+            "text": "Run a policy compliance check on expense EXP-002"
+        },
+        {
+            "title": "Pending approvals",
+            "text": "Show me all expenses pending approval"
+        },
+        {
+            "title": "Submit an expense",
+            "text": "I need to submit a new expense for a team dinner at Sakura Bistro for $185.50"
+        }
+    ],
+    "actions": [
+        {
+            "id": "action_1",
+            "file": "ai-plugin.json"
+        }
+    ]
+}

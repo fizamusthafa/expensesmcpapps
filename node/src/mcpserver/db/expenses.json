@@ -1,0 +1,262 @@
+[
+  {
+    "id": "EXP-001",
+    "submitter": "Sarah Chen",
+    "submitterEmail": "sarah.chen@contosofs.com",
+    "vendor": "Delta Airlines",
+    "amount": 482.00,
+    "currency": "USD",
+    "date": "2026-03-08",
+    "category": "Travel",
+    "subcategory": "Airfare",
+    "status": "approved",
+    "receiptUrl": "/receipts/delta-march8.jpg",
+    "businessPurpose": "Client visit — Contoso quarterly review",
+    "attendees": [],
+    "approver": "Michael Torres",
+    "approvedDate": "2026-03-09",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": ["Economy class, round-trip JFK → ATL"],
+    "createdAt": "2026-03-08T09:00:00Z",
+    "updatedAt": "2026-03-09T14:30:00Z"
+  },
+  {
+    "id": "EXP-002",
+    "submitter": "Sarah Chen",
+    "submitterEmail": "sarah.chen@contosofs.com",
+    "vendor": "Nobu NYC",
+    "amount": 312.00,
+    "currency": "USD",
+    "date": "2026-03-07",
+    "category": "Meals",
+    "subcategory": "Client Entertainment",
+    "status": "flagged",
+    "receiptUrl": "/receipts/nobu-march7.jpg",
+    "businessPurpose": "Client dinner — Contoso deal",
+    "attendees": ["John Smith (Contoso)", "Sarah Chen"],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": false,
+      "violations": [
+        { "rule": "4.2.1", "description": "Single meal exceeds $250 cap", "severity": "error" }
+      ],
+      "warnings": [
+        { "rule": "6.1", "description": "Client entertainment requires attendee disclosure", "severity": "warning" }
+      ]
+    },
+    "notes": ["Omakase dinner with client stakeholder"],
+    "createdAt": "2026-03-07T22:00:00Z",
+    "updatedAt": "2026-03-07T22:00:00Z"
+  },
+  {
+    "id": "EXP-003",
+    "submitter": "Sarah Chen",
+    "submitterEmail": "sarah.chen@contosofs.com",
+    "vendor": "Uber",
+    "amount": 47.00,
+    "currency": "USD",
+    "date": "2026-03-05",
+    "category": "Transportation",
+    "subcategory": "Rideshare",
+    "status": "pending",
+    "receiptUrl": "/receipts/uber-march5.jpg",
+    "businessPurpose": "Airport to hotel — Contoso visit",
+    "attendees": [],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": [],
+    "createdAt": "2026-03-05T18:30:00Z",
+    "updatedAt": "2026-03-05T18:30:00Z"
+  },
+  {
+    "id": "EXP-004",
+    "submitter": "James Park",
+    "submitterEmail": "james.park@contosofs.com",
+    "vendor": "Marriott Marquis",
+    "amount": 289.00,
+    "currency": "USD",
+    "date": "2026-03-04",
+    "category": "Lodging",
+    "subcategory": "Hotel",
+    "status": "approved",
+    "receiptUrl": "/receipts/marriott-march4.jpg",
+    "businessPurpose": "Conference accommodation — FinTech Summit",
+    "attendees": [],
+    "approver": "Michael Torres",
+    "approvedDate": "2026-03-05",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": ["Standard room, 1 night"],
+    "createdAt": "2026-03-04T15:00:00Z",
+    "updatedAt": "2026-03-05T10:00:00Z"
+  },
+  {
+    "id": "EXP-005",
+    "submitter": "James Park",
+    "submitterEmail": "james.park@contosofs.com",
+    "vendor": "Office Depot",
+    "amount": 63.00,
+    "currency": "USD",
+    "date": "2026-03-03",
+    "category": "Supplies",
+    "subcategory": "Office Supplies",
+    "status": "pending",
+    "receiptUrl": "/receipts/officedepot-march3.jpg",
+    "businessPurpose": "Printer cartridges for team",
+    "attendees": [],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": [],
+    "createdAt": "2026-03-03T11:00:00Z",
+    "updatedAt": "2026-03-03T11:00:00Z"
+  },
+  {
+    "id": "EXP-006",
+    "submitter": "Priya Sharma",
+    "submitterEmail": "priya.sharma@contosofs.com",
+    "vendor": "Ruth's Chris Steak House",
+    "amount": 195.00,
+    "currency": "USD",
+    "date": "2026-03-02",
+    "category": "Meals",
+    "subcategory": "Client Entertainment",
+    "status": "pending",
+    "receiptUrl": "/receipts/ruths-march2.jpg",
+    "businessPurpose": "Prospect dinner — Woodgrove Bank",
+    "attendees": ["Lisa Wong (Woodgrove)", "Priya Sharma"],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": [
+        { "rule": "6.3", "description": "Client gift/meal — requires annual disclosure filing", "severity": "info" }
+      ]
+    },
+    "notes": [],
+    "createdAt": "2026-03-02T21:00:00Z",
+    "updatedAt": "2026-03-02T21:00:00Z"
+  },
+  {
+    "id": "EXP-007",
+    "submitter": "Priya Sharma",
+    "submitterEmail": "priya.sharma@contosofs.com",
+    "vendor": "AWS re:Invent",
+    "amount": 1899.00,
+    "currency": "USD",
+    "date": "2026-02-28",
+    "category": "Training",
+    "subcategory": "Conference Registration",
+    "status": "approved",
+    "receiptUrl": "/receipts/aws-reinvent.pdf",
+    "businessPurpose": "Annual cloud infrastructure conference",
+    "attendees": [],
+    "approver": "Michael Torres",
+    "approvedDate": "2026-03-01",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": ["Pre-approved training budget"],
+    "createdAt": "2026-02-28T09:00:00Z",
+    "updatedAt": "2026-03-01T10:00:00Z"
+  },
+  {
+    "id": "EXP-008",
+    "submitter": "Sarah Chen",
+    "submitterEmail": "sarah.chen@contosofs.com",
+    "vendor": "Yellow Cab NYC",
+    "amount": 32.50,
+    "currency": "USD",
+    "date": "2026-03-06",
+    "category": "Transportation",
+    "subcategory": "Taxi",
+    "status": "pending",
+    "receiptUrl": "/receipts/yellowcab-march6.jpg",
+    "businessPurpose": "Office to client site — Contoso",
+    "attendees": [],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": []
+    },
+    "notes": [],
+    "createdAt": "2026-03-06T14:00:00Z",
+    "updatedAt": "2026-03-06T14:00:00Z"
+  },
+  {
+    "id": "EXP-009",
+    "submitter": "James Park",
+    "submitterEmail": "james.park@contosofs.com",
+    "vendor": "Hilton Garden Inn",
+    "amount": 650.00,
+    "currency": "USD",
+    "date": "2026-02-25",
+    "category": "Lodging",
+    "subcategory": "Hotel",
+    "status": "rejected",
+    "receiptUrl": "/receipts/hilton-feb25.jpg",
+    "businessPurpose": "Extended stay for project deployment",
+    "attendees": [],
+    "approver": "Michael Torres",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": false,
+      "violations": [
+        { "rule": "8.1", "description": "Original receipt required for expenses over $25", "severity": "error" }
+      ],
+      "warnings": []
+    },
+    "notes": ["Rejected: Receipt image was illegible. Please resubmit with clear receipt."],
+    "createdAt": "2026-02-25T16:00:00Z",
+    "updatedAt": "2026-02-27T09:00:00Z"
+  },
+  {
+    "id": "EXP-010",
+    "submitter": "Priya Sharma",
+    "submitterEmail": "priya.sharma@contosofs.com",
+    "vendor": "Corporate Gift Baskets Inc.",
+    "amount": 85.00,
+    "currency": "USD",
+    "date": "2026-03-01",
+    "category": "Gifts",
+    "subcategory": "Client Gift",
+    "status": "pending",
+    "receiptUrl": "/receipts/giftbasket-march1.jpg",
+    "businessPurpose": "Thank-you gift for Woodgrove Bank prospect",
+    "attendees": ["Lisa Wong (Woodgrove)"],
+    "approver": "",
+    "approvedDate": "",
+    "policyCheckResult": {
+      "passed": true,
+      "violations": [],
+      "warnings": [
+        { "rule": "6.3", "description": "Client gift — FINRA annual aggregate tracking required", "severity": "warning" }
+      ]
+    },
+    "notes": [],
+    "createdAt": "2026-03-01T10:00:00Z",
+    "updatedAt": "2026-03-01T10:00:00Z"
+  }
+]
